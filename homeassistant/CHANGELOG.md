@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- Follows Percia when it moves a camera to another media relay: the current publish address is requested each time a stream starts.
+- New icon and logo.
+
 ## 0.2.1
 - Fix: connects to `https://playground.percia.ai`. A saved `https://percia.ai` address is replaced automatically.
 

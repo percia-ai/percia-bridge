@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
-- **Follows Percia media relay moves.** On every ffmpeg (re)start the bridge asks `GET /api/cam/whip` for the camera's current WHIP address and uses it, so a relay failure or move on Percia's side needs no change here. Older servers (no such route) keep the stored address.
+## 0.2.2
+- **Follows Percia media relay moves.** Each time a camera stream starts or restarts, the bridge asks Percia for the camera's current publish (WHIP) address and uses it, so if Percia moves a camera to another media relay you do not need to change anything. If Percia does not answer, or is an older server without this, the stored address is used as before.
+- New icon and logo for the Home Assistant add-on.
 
 ## 0.2.1
 **If you use 0.2.0, upgrade.** Its default server address was wrong, so a bridge installed with the defaults could not reach Percia, even when `init` appeared to succeed.
