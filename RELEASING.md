@@ -15,7 +15,7 @@ Releases are made by pushing a version tag. Nothing is published by merging to `
    - `ghcr.io/velvee-ai/percia-bridge-addon:X.Y.Z`, `:latest` (the Home Assistant add-on),
    and creates the GitHub release.
 6. Verify from a machine that is not logged in to GitHub: `docker pull ghcr.io/velvee-ai/percia-bridge:X.Y.Z && docker run --rm ghcr.io/velvee-ai/percia-bridge:X.Y.Z version`, and pull `percia-bridge-addon:X.Y.Z`. Both packages must be **public** in GitHub (Packages -> package settings).
-7. Merge the pull request with a **merge commit** (not squash or rebase), so the tagged commit is part of `main`.
+7. Only now merge, keeping the tagged commit in `main`: with CI green and the branch up to date, fast-forward `main` to it (`git push origin <commit>:main`), which closes the pull request as merged. Do not squash or rebase. A merge commit also works, but check that its author address is not a personal one.
 8. If the Home Assistant add-on lives in a separate repository (`percia-ha-addon`), copy `homeassistant/*` there and commit with the same version.
 9. Optional PyPI: `python -m build && twine upload dist/*` (no workflow; needs a PyPI token).
 
