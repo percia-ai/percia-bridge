@@ -22,7 +22,7 @@ Releases are made by pushing a version tag. Nothing is published by merging to `
 If the release workflow fails, fix it on the branch, wait for CI, delete the tag (`git push origin :vX.Y.Z`) and tag the new head commit. Never move a tag whose release has been published; release a new version instead.
 
 ## Bumping ffmpeg
-The Dockerfile pins a static BtbN build by release tag and SHA-256 per architecture (instructions at the top of the Dockerfile). Update `THIRD_PARTY_NOTICES.md` if the license changes.
+The Dockerfile pins a static BtbN build by release tag and SHA-256 per architecture (instructions at the top of the Dockerfile). Use a month-end autobuild; daily ones are pruned after about two weeks. Update `THIRD_PARTY_NOTICES.md` if the license changes.
 
 ## Local builds
 ```bash

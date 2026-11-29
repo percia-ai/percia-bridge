@@ -4,11 +4,12 @@
 # (BtbN/FFmpeg-Builds, GPL, includes OpenSSL for DTLS and libx264). It is verified by SHA-256 per architecture, and the
 # build fails if the result has no `whip` muxer or is older than 7.1.
 # To bump: pick a release at https://github.com/BtbN/FFmpeg-Builds/releases, update FFMPEG_TAG/FFMPEG_NAME and the two sums
-# from that release's checksums.sha256. (BtbN prunes old autobuild tags: if a build fails with 404, bump the pin.)
-ARG FFMPEG_TAG=autobuild-2026-11-08-12-35
-ARG FFMPEG_NAME=ffmpeg-n8.1.3-34-ga35157abb9
-ARG FFMPEG_SHA256_AMD64=4af8ddf89ba988554a8373dfdae378eaafb774d5289b38e584ff2bd3d3a2b0ec
-ARG FFMPEG_SHA256_ARM64=5b9ad4467185f69b3c1f2dd3a17ef5cca41c2b25f38ca527c93c6b8bc3789c07
+# from that release's checksums.sha256. Pick a month-end autobuild: BtbN prunes daily tags after about two weeks but keeps
+# month-end ones much longer. If a build fails with 404, bump the pin.
+ARG FFMPEG_TAG=autobuild-2026-10-31-12-59
+ARG FFMPEG_NAME=ffmpeg-n8.1.3-27-g8dca1586f4
+ARG FFMPEG_SHA256_AMD64=41e9c565594c390622cf968d82fa4135d9e9a11d06c1515644288cbc844e3380
+ARG FFMPEG_SHA256_ARM64=a08c0ee6e1c4e02139344b303002dcc7c37cf125d639f1fbd15dabee40fcb525
 
 FROM debian:trixie-slim AS ffmpeg
 ARG TARGETARCH
