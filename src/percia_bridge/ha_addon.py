@@ -14,7 +14,7 @@ from . import __version__
 from . import homeassistant as ha
 from .api import ApiError, PerciaApi
 from .bridge import Bridge, make_resolver
-from .config import CameraCfg, Config, Source, Video, parse_video, validate_server
+from .config import DEFAULT_SERVER, CameraCfg, Config, Source, Video, parse_video, validate_server
 from .httpd import json_response, serve
 from .logs import event, register_secret, setup_logging, strip_credentials
 from .state import State
@@ -164,7 +164,7 @@ class Addon:
 
 def build_config(opts: dict[str, Any]) -> Config:
     cfg = Config(path=Path("/data/options.json"), state_dir=Path(os.environ.get("PERCIA_BRIDGE_STATE", "/data")), auto_add=True, health_listen="", variant="ha_addon")
-    cfg.server = validate_server(opts.get("server") or "https://percia.ai")
+    cfg.server = validate_server(opts.get("server") or DEFAULT_SERVER)
     cfg.video = parse_video({k: opts[k] for k in ("max_height", "max_fps", "max_bitrate_kbps", "mode") if opts.get(k)})
     cfg.telemetry = bool(opts.get("telemetry", False))
     cfg.telemetry_key = str(opts.get("telemetry_key", ""))

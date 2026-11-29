@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- Fix: connects to `https://playground.percia.ai`. A saved `https://percia.ai` address is replaced automatically.
+
 ## 0.2.0
 - Uses Percia's camera-push API: cameras are registered idempotently (restarts and re-adds never duplicate), tokens can be rotated.
 - Clearer errors, exponential reconnect with jitter.

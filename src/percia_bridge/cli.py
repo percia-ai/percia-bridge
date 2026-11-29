@@ -24,6 +24,7 @@ from . import onvif as onvif_mod
 from .api import ApiError, FeatureOff, Forbidden, PerciaApi, Unauthorized, WrongKind, describe_exception, read_api_key
 from .bridge import Bridge, make_resolver
 from .config import (
+    DEFAULT_SERVER,
     NAME_RE,
     CameraCfg,
     Config,
@@ -156,12 +157,12 @@ def cmd_init(args) -> int:
     server = args.server
     if interactive and not args.server_given:
         print("Percia Bridge setup. It publishes cameras on your network to Percia; it only dials out.\n")
-        server = input("Percia server [https://percia.ai]: ").strip() or server
+        server = input(f"Percia server [{DEFAULT_SERVER}]: ").strip() or server
     server = server.rstrip("/")
     from .config import default_state_dir, validate_server
 
     try:
-        validate_server(server)
+        server = validate_server(server)
     except ConfigError as e:
         die(str(e), 2)
     attempts = 3 if interactive else 1
@@ -770,8 +771,8 @@ def cmd_check(args) -> int:
 
 
 def cmd_run(args) -> int:
-    cfg = _load(args)
     setup_logging(args.log_level, None if args.log_format == "auto" else args.log_format == "json")
+    cfg = _load(args)
     cfg.variant = os.environ.get("PERCIA_BRIDGE_VARIANT", cfg.variant)
     _need_ffmpeg(cfg)
     try:
@@ -819,7 +820,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("init", help="write the config and store the API key")
-    s.add_argument("--server", default=None, help="Percia server (default https://percia.ai; asked for when interactive)")
+    s.add_argument("--server", default=None, help=f"Percia server (default {DEFAULT_SERVER}; asked for when interactive)")
     s.add_argument("--api-key-env", help="read the key from this environment variable")
     s.add_argument("--api-key-stdin", action="store_true", help="read the key from stdin")
     s.add_argument("--offline", action="store_true", help="do not check the key against the server")
@@ -903,7 +904,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     if args.cmd == "init":
         args.server_given = args.server is not None
-        args.server = args.server or "https://percia.ai"
+        args.server = args.server or DEFAULT_SERVER
     if args.cmd != "run":
         setup_logging("warning")
     try:

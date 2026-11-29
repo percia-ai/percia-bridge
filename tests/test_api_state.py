@@ -12,8 +12,8 @@ from percia_bridge.state import CameraState, State, StateError
 
 
 def test_pairing_token_from_url_or_bare():
-    assert papi.pairing_token("https://percia.ai/cam/abc123XYZ") == "abc123XYZ"
-    assert papi.pairing_token("https://percia.ai/cam/abc123XYZ/") == "abc123XYZ"
+    assert papi.pairing_token("https://playground.percia.ai/cam/abc123XYZ") == "abc123XYZ"
+    assert papi.pairing_token("https://playground.percia.ai/cam/abc123XYZ/") == "abc123XYZ"
     assert papi.pairing_token("abc123XYZ") == "abc123XYZ"
     assert papi.pairing_token("https://x/cam/abc?x=1#y") == "abc"
 

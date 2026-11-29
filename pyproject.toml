@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "percia-bridge"
-version = "0.2.0"
+version = "0.2.1"
 description = "Publishes cameras on your own network (ONVIF, RTSP, Frigate, Home Assistant) to Percia over WHIP."
 readme = "README.md"
 license = { text = "MIT" }

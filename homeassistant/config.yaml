@@ -1,5 +1,5 @@
 name: Percia Bridge
-version: "0.2.0"
+version: "0.2.1"
 slug: percia_bridge
 description: Send the cameras you choose from Home Assistant to Percia (video only).
 image: ghcr.io/velvee-ai/percia-bridge-addon   # prebuilt multi-arch image, pulled by tag = version below
@@ -20,7 +20,7 @@ panel_icon: mdi:cctv
 panel_title: Percia Bridge
 options:
   api_key: ""
-  server: "https://percia.ai"
+  server: "https://playground.percia.ai"
   log_level: info
   max_height: 720
   max_fps: 15

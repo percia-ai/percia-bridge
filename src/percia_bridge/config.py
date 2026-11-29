@@ -16,6 +16,10 @@ import yaml
 
 from .logs import event, register_secret
 
+DEFAULT_SERVER = "https://playground.percia.ai"  # where Percia's API lives
+# The default up to 0.2.0. That address is the website and has no API, but `init` wrote it into config files and Home Assistant
+# stored it in the add-on options, so it is treated as the default. Every other configured server is used as written.
+LEGACY_SERVER_HOSTS = ("percia.ai", "www.percia.ai")
 NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.-]{0,59}$")
 SOURCE_TYPES = ("rtsp", "onvif", "frigate", "homeassistant")
 ENV_RE = re.compile(r"\$\{([A-Za-z_][A-Za-z0-9_]*)\}")
@@ -85,7 +89,7 @@ class CameraCfg:
 @dataclass
 class Config:
     path: Path
-    server: str = "https://percia.ai"
+    server: str = DEFAULT_SERVER
     api_key_file: Path | None = None
     state_dir: Path = Path("state")
     auto_add: bool = True
@@ -192,6 +196,10 @@ def validate_server(server: str) -> str:
         raise ConfigError("server must be an https:// URL (http is only allowed for localhost, for tests)")
     if not u.hostname:
         raise ConfigError("server has no host")
+    if u.hostname in LEGACY_SERVER_HOSTS and u.path in ("", "/"):
+        event(logging.WARNING, "server_address_replaced", configured=server, using=DEFAULT_SERVER,
+              fix=f"set server to {DEFAULT_SERVER}")
+        return DEFAULT_SERVER
     return server.rstrip("/")
 
 

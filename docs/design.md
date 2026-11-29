@@ -67,7 +67,7 @@ From Percia's public camera API (phone-camera integrator docs):
 Default path: `$PERCIA_BRIDGE_CONFIG`, else `/config/config.yaml` in Docker, else `~/.config/percia-bridge/config.yaml`.
 
 ```yaml
-server: https://percia.ai          # base URL; https only (http allowed only for localhost, for tests)
+server: https://playground.percia.ai          # base URL; https only (http allowed only for localhost, for tests)
 api_key_file: /config/api_key      # 0600 file; or env PERCIA_API_KEY (env wins)
 state_dir: /data                   # camera tokens (0600 file cameras.json)
 auto_add: true                     # `run` creates+claims cameras missing in the state dir

@@ -103,8 +103,8 @@ def test_ui_server_routes_and_ingress_guard(tmp_path, monkeypatch):
 
 
 def test_build_config_from_options():
-    cfg = addon.build_config({"server": "https://percia.ai/", "max_height": 480, "max_bitrate_kbps": 900, "telemetry": False})
-    assert cfg.server == "https://percia.ai" and cfg.video.max_height == 480 and cfg.video.max_bitrate_kbps == 900
+    cfg = addon.build_config({"server": "https://playground.percia.ai/", "max_height": 480, "max_bitrate_kbps": 900, "telemetry": False})
+    assert cfg.server == "https://playground.percia.ai" and cfg.video.max_height == 480 and cfg.video.max_bitrate_kbps == 900
     assert cfg.variant == "ha_addon" and cfg.health_listen == ""
     with pytest.raises(Exception):
         addon.build_config({"server": "http://evil.example"})

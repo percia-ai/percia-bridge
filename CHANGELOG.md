@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+**If you use 0.2.0, upgrade.** Its default server address was wrong, so a bridge installed with the defaults could not reach Percia, even when `init` appeared to succeed.
+
+- **Fix: the default server is now `https://playground.percia.ai`**, where Percia's API lives. The old default, `https://percia.ai`, is the website.
+- A saved `https://percia.ai` or `https://www.percia.ai` address (in a config file or the Home Assistant add-on options) is replaced with the new address automatically, with a `server_address_replaced` warning. You do not need to edit anything. Any other `server` value is used as written.
+
 ## 0.2.0
 Uses Percia's **camera-push API** and makes first-time setup much easier. Older Percia servers keep working through fallbacks.
 

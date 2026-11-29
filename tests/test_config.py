@@ -8,9 +8,16 @@ from percia_bridge.config import ConfigError, expand_env, load, parse, write_pri
 P = Path("/tmp/x/config.yaml")
 
 
+def test_legacy_default_is_replaced_and_other_servers_are_kept():
+    for old in ("https://percia.ai", "https://percia.ai/", "https://www.percia.ai", "https://PERCIA.AI:443"):
+        assert parse({"server": old}, P).server == "https://playground.percia.ai"
+    for kept in ("https://playground.percia.ai", "https://beta.percia.ai", "https://example.com/percia", "https://percia.ai/other"):
+        assert parse({"server": kept}, P).server == kept
+
+
 def test_minimal_defaults():
     c = parse({}, P)
-    assert c.server == "https://percia.ai" and c.auto_add and c.cameras == []
+    assert c.server == "https://playground.percia.ai" and c.auto_add and c.cameras == []
     assert c.health_listen == "127.0.0.1:9477" and c.video.mode == "auto" and not c.telemetry
 
 
@@ -35,7 +42,7 @@ def test_env_expansion_and_missing():
 
 
 @pytest.mark.parametrize("raw,msg", [
-    ({"server": "http://percia.ai"}, "https"),
+    ({"server": "http://playground.percia.ai"}, "https"),
     ({"server": "ftp://x"}, "https"),
     ({"bogus": 1}, "unknown key"),
     ({"video": {"mode": "fast"}}, "mode"),

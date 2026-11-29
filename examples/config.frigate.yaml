@@ -1,7 +1,7 @@
 # /config/config.yaml for the compose file next to Frigate. Create it with:
 #   docker compose run --rm percia-bridge init           (asks for the API key, hidden)
 #   docker compose run --rm percia-bridge discover --frigate http://frigate:5000
-server: https://percia.ai
+server: https://playground.percia.ai
 api_key_file: /config/api_key
 state_dir: /data
 video:

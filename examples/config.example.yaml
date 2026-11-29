@@ -1,5 +1,5 @@
 # Every input type in one file. Copy the parts you need. Secrets can be ${ENV} references.
-server: https://percia.ai
+server: https://playground.percia.ai
 api_key_file: /config/api_key       # or set PERCIA_API_KEY in the environment
 state_dir: /data
 auto_add: true

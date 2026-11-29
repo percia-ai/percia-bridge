@@ -2,16 +2,24 @@
 
 Releases are made by pushing a version tag. Nothing is published by merging to `main`.
 
-1. Bump the version in **both** `pyproject.toml` and `homeassistant/config.yaml`, and add a `## X.Y.Z` section to `CHANGELOG.md` (its text becomes the GitHub release notes). Also update `homeassistant/CHANGELOG.md`.
+**Releases of the public repository go through GitHub Actions** (`release.yml`). Do not build and push release images or create the release from a personal machine; no personal token is needed.
+
+**Order matters.** Home Assistant reads the add-on version from `homeassistant/config.yaml` on `main` and then pulls the image with that tag. The images must therefore exist **before** the new version reaches `main`: tag the release pull request's head commit first, and merge afterwards.
+
+1. On a branch, bump the version in `pyproject.toml`, `src/percia_bridge/__init__.py`, `homeassistant/config.yaml` and the `BRIDGE_VERSION` default in `homeassistant/Dockerfile`. Add a `## X.Y.Z` section to `CHANGELOG.md` (its text becomes the GitHub release notes) and update `homeassistant/CHANGELOG.md`.
 2. Run the suite: `pytest` (unit tests + the simulated-camera end to end, which needs ffmpeg with the `whip` muxer and `mediamtx`).
-3. Merge to `main`, wait for CI to be green, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
-4. `.github/workflows/release.yml` then checks that the tag, `pyproject.toml`, `homeassistant/config.yaml` and `CHANGELOG.md` agree, and builds and pushes
+3. Open a pull request and wait for CI to be green. **Do not merge yet.** The branch must be up to date with `main`.
+4. Tag the pull request's head commit: `git tag vX.Y.Z <commit> && git push origin vX.Y.Z`.
+5. `.github/workflows/release.yml` then checks that the tag, `pyproject.toml`, `homeassistant/config.yaml` and `CHANGELOG.md` agree, builds and pushes
    - `ghcr.io/velvee-ai/percia-bridge:X.Y.Z`, `:X.Y`, `:latest` (linux/amd64 + linux/arm64),
    - `ghcr.io/velvee-ai/percia-bridge-addon:X.Y.Z`, `:latest` (the Home Assistant add-on),
    and creates the GitHub release.
-5. Verify from a machine that is not logged in to GitHub: `docker pull ghcr.io/velvee-ai/percia-bridge:X.Y.Z && docker run --rm ghcr.io/velvee-ai/percia-bridge:X.Y.Z version`. The first time, both packages must be set to **public** in GitHub (Packages -> package settings).
-6. If the Home Assistant add-on lives in a separate repository (`percia-ha-addon`), copy `homeassistant/*` there and commit with the same version.
-7. Optional PyPI: `python -m build && twine upload dist/*` (no workflow; needs a PyPI token).
+6. Verify from a machine that is not logged in to GitHub: `docker pull ghcr.io/velvee-ai/percia-bridge:X.Y.Z && docker run --rm ghcr.io/velvee-ai/percia-bridge:X.Y.Z version`, and pull `percia-bridge-addon:X.Y.Z`. Both packages must be **public** in GitHub (Packages -> package settings).
+7. Merge the pull request with a **merge commit** (not squash or rebase), so the tagged commit is part of `main`.
+8. If the Home Assistant add-on lives in a separate repository (`percia-ha-addon`), copy `homeassistant/*` there and commit with the same version.
+9. Optional PyPI: `python -m build && twine upload dist/*` (no workflow; needs a PyPI token).
+
+If the release workflow fails, fix it on the branch, wait for CI, delete the tag (`git push origin :vX.Y.Z`) and tag the new head commit. Never move a tag whose release has been published; release a new version instead.
 
 ## Bumping ffmpeg
 The Dockerfile pins a static BtbN build by release tag and SHA-256 per architecture (instructions at the top of the Dockerfile). Update `THIRD_PARTY_NOTICES.md` if the license changes.

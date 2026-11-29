@@ -16,7 +16,7 @@ import httpx
 
 from . import __version__
 from .api import ApiError, PerciaApi, describe_exception, read_api_key
-from .config import CameraCfg, Config
+from .config import DEFAULT_SERVER, CameraCfg, Config
 from .logs import strip_credentials
 from .media import Probe, run_probe
 
@@ -174,8 +174,8 @@ async def run_doctor(cfg: Config | None, config_error: str = "", offline: bool =
     else:
         checks.append(Check("config", OK, f"{cfg.path} ({len(cfg.cameras)} camera{'s' if len(cfg.cameras) != 1 else ''}, server {cfg.server})"))
     if not offline:
-        server_host = urlparse(cfg.server).hostname if cfg else "percia.ai"
-        hosts = [h for h in dict.fromkeys([server_host or "percia.ai", *MEDIA_HOSTS, *extra_hosts])
+        server_host = urlparse(cfg.server if cfg else DEFAULT_SERVER).hostname
+        hosts = [h for h in dict.fromkeys([server_host, *MEDIA_HOSTS, *extra_hosts])
                  if h not in ("localhost", "127.0.0.1", "::1")]
         async with httpx.AsyncClient(timeout=httpx.Timeout(8.0), headers={"user-agent": f"percia-bridge/{__version__}"}) as client:
             first: httpx.Response | None = None

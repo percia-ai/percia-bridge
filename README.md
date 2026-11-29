@@ -16,6 +16,7 @@ Design and failure model: [docs/design.md](docs/design.md). Release history: [CH
 
 - A Percia account and an **API key with scopes `cameras:read`, `cameras:write` and `watches:delete`** (Percia settings -> API keys). The key is used only to register, rotate and remove cameras; streaming uses per-camera tokens.
 - Cameras enabled on your Percia server (`init` and `doctor` check it).
+- The server address is `https://playground.percia.ai` by default; `server:` in the config (or `init --server`) changes it. The old default `https://percia.ai` (0.2.0) is the website: from 0.2.1 it is replaced automatically, on 0.2.0 change it by hand.
 - Docker (recommended), or Python 3.11+ and ffmpeg >= 7.1 **with the `whip` muxer** (`percia-bridge version` checks).
 
 ## Quick start: Docker

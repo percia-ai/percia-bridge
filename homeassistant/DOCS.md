@@ -24,7 +24,7 @@ For each camera the add-on tries, in order:
 | Option | Meaning |
 |---|---|
 | `api_key` | Percia API key (scope `cameras:write`). Stored only in this add-on's configuration. |
-| `server` | Percia address. Leave the default. |
+| `server` | Percia address. Leave the default, `https://playground.percia.ai`. |
 | `max_height`, `max_fps`, `max_bitrate_kbps` | Caps used only when a camera must be re-encoded (non-H.264 or H.264 with B-frames). H.264 streams are passed through untouched. |
 | `log_level` | `info` is fine. Logs never contain keys or camera passwords. |
 
