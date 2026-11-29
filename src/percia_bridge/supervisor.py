@@ -66,6 +66,10 @@ def revoked_hint(name: str, kind: str) -> str:
     return f"Percia rejected the camera token (removed or re-paired). Run: percia-bridge add \"{name}\" --force"
 
 
+async def _no_url(_token: str) -> None:
+    return None
+
+
 class SourceError(Exception):
     pass
 
@@ -148,6 +152,11 @@ class CameraWorker:
             return "failed"
         if self._stop.is_set():
             return "stopped"
+        # Ask Percia where to publish on every (re)start: a media relay failure or move changes the address, and ffmpeg restarts anyway when it drops.
+        fresh = await getattr(self.api, "whip_url", _no_url)(self.cstate.token)
+        if fresh and fresh != self.cstate.whip_url:
+            event(logging.INFO, "whip_url_changed", camera=cam.name)
+            self.cstate.whip_url = fresh
         probe = await self._probe(self.cfg.ffprobe_bin, inp.url, self.cfg.rtsp_transport)
         plan = media.plan(probe, cam.video)
         self.rt.mode, self.rt.plan_reason = plan.mode, plan.reason

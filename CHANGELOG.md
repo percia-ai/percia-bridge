@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- **Follows Percia media relay moves.** On every ffmpeg (re)start the bridge asks `GET /api/cam/whip` for the camera's current WHIP address and uses it, so a relay failure or move on Percia's side needs no change here. Older servers (no such route) keep the stored address.
+
 ## 0.2.1
 **If you use 0.2.0, upgrade.** Its default server address was wrong, so a bridge installed with the defaults could not reach Percia, even when `init` appeared to succeed.
 

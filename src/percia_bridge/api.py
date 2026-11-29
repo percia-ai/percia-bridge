@@ -305,3 +305,12 @@ class PerciaApi:
         r = await self.client.post(f"{self.server}/api/cam/heartbeat", headers={"authorization": f"Bearer {token}"})
         if r.status_code >= 300:
             raise _err(r)
+
+    async def whip_url(self, token: str) -> str | None:
+        """GET /api/cam/whip: where this camera should publish right now (a relay failover or move changes it). None on any failure or an older server: keep the stored address."""
+        try:
+            r = await self.client.get(f"{self.server}/api/cam/whip", headers={"authorization": f"Bearer {token}"})
+            url = r.json().get("whipUrl") if r.status_code == 200 else None
+        except Exception:  # noqa: BLE001 - asking must never stop video
+            return None
+        return url if isinstance(url, str) and url.startswith("https://") else None

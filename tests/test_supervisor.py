@@ -215,3 +215,32 @@ def test_heartbeat_network_failure_does_not_stop_video(percia):
         await t
         await api.aclose()
     run(go())
+
+
+def test_whip_url_follows_the_server_and_ignores_failures():
+    from percia_bridge import api as papi
+
+    class Resp:
+        def __init__(self, status, body):
+            self.status_code, self._b = status, body
+
+        def json(self):
+            return self._b
+
+    class Client:
+        def __init__(self, resp):
+            self.resp = resp
+
+        async def get(self, *a, **k):
+            if isinstance(self.resp, Exception):
+                raise self.resp
+            return self.resp
+
+    def ask(resp):
+        a = papi.PerciaApi("https://x.example", client=Client(resp))
+        return asyncio.run(a.whip_url("pc_t"))
+
+    assert ask(Resp(200, {"whipUrl": "https://media-2.example/cam/c/whip"})) == "https://media-2.example/cam/c/whip"
+    assert ask(Resp(404, {})) is None
+    assert ask(Resp(200, {"whipUrl": "http://insecure"})) is None
+    assert ask(RuntimeError("offline")) is None
