@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/brand/lockup-white.svg">
+    <img alt="Percia" src=".github/brand/lockup-black.svg" width="220">
+  </picture>
+</p>
+
 # Percia Bridge
 
 Sends cameras on **your own network** to [Percia](https://percia.ai). Percia's servers cannot reach a camera at home or on a site network, so the Bridge runs there and pushes each camera out over WHIP (the same path phone cameras use). It only dials out: no port forwarding, no inbound ports.
@@ -11,6 +18,8 @@ camera / Frigate / Home Assistant --RTSP--> percia-bridge --WHIP over HTTPS--> P
 **Why push?** Percia's servers never connect to cameras on private networks (and you should not port-forward a camera). The Bridge pulls your camera once on the LAN and *pushes* one stream out over HTTPS/WebRTC. The camera serves a single RTSP session even when Frigate, an NVR and Percia all use it, and nothing is exposed to the internet.
 
 Design and failure model: [docs/design.md](docs/design.md). Release history: [CHANGELOG.md](CHANGELOG.md).
+
+Community: [Discord](https://discord.gg/ubPCpJyEG) and support@percia.ai
 
 ## You need
 
