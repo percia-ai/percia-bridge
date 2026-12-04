@@ -2,8 +2,8 @@ name: Percia Bridge
 version: "0.2.2"
 slug: percia_bridge
 description: Send the cameras you choose from Home Assistant to Percia (video only).
-image: ghcr.io/velvee-ai/percia-bridge-addon   # prebuilt multi-arch image, pulled by tag = version below
-url: https://github.com/velvee-ai/percia-bridge
+image: ghcr.io/percia-ai/percia-bridge-addon   # prebuilt multi-arch image, pulled by tag = version below
+url: https://github.com/percia-ai/percia-bridge
 arch:
   - amd64
   - aarch64

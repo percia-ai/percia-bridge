@@ -24,16 +24,16 @@ Design and failure model: [docs/design.md](docs/design.md). Release history: [CH
 ```bash
 mkdir -p percia-bridge/config percia-bridge/data && cd percia-bridge
 # 1. config + API key (hidden prompt). Files are written 0600.
-docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/velvee-ai/percia-bridge init
+docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/percia-ai/percia-bridge init
 # 2. find ONVIF cameras (multicast needs host networking; Linux only)
-docker run --rm -it --network host -v $PWD/config:/config ghcr.io/velvee-ai/percia-bridge discover
+docker run --rm -it --network host -v $PWD/config:/config ghcr.io/percia-ai/percia-bridge discover
 # 3. add cameras (registers the camera with Percia, safe to repeat, and stores its token)
-docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/velvee-ai/percia-bridge add front-door --rtsp rtsp://viewer:PASSWORD@192.168.1.20/stream1
+docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/percia-ai/percia-bridge add front-door --rtsp rtsp://viewer:PASSWORD@192.168.1.20/stream1
 # 4. run it
-docker run -d --name percia-bridge --restart unless-stopped -v $PWD/config:/config -v $PWD/data:/data ghcr.io/velvee-ai/percia-bridge
+docker run -d --name percia-bridge --restart unless-stopped -v $PWD/config:/config -v $PWD/data:/data ghcr.io/percia-ai/percia-bridge
 docker exec percia-bridge percia-bridge status
 # anything wrong? one command checks ffmpeg, network, clock, key and every camera:
-docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/velvee-ai/percia-bridge doctor
+docker run --rm -it -v $PWD/config:/config -v $PWD/data:/data ghcr.io/percia-ai/percia-bridge doctor
 ```
 
 Then create a watch on the camera in Percia (source `percia-cam://<camera id>`).
@@ -43,7 +43,7 @@ Or with compose, in `docker-compose.yml`:
 ```yaml
 services:
   percia-bridge:
-    image: ghcr.io/velvee-ai/percia-bridge:latest
+    image: ghcr.io/percia-ai/percia-bridge:latest
     restart: unless-stopped
     volumes: ["./config:/config", "./data:/data"]
 ```
@@ -76,7 +76,7 @@ No API access to Frigate? `discover --frigate-config /path/to/config.yml` reads 
 
 ## Home Assistant
 
-1. **Settings -> Add-ons -> Add-on store -> ⋮ -> Repositories**, add `https://github.com/velvee-ai/percia-bridge` (the add-on is a prebuilt image, `ghcr.io/velvee-ai/percia-bridge-addon`; nothing is compiled on your Home Assistant).
+1. **Settings -> Add-ons -> Add-on store -> ⋮ -> Repositories**, add `https://github.com/percia-ai/percia-bridge` (the add-on is a prebuilt image, `ghcr.io/percia-ai/percia-bridge-addon`; nothing is compiled on your Home Assistant).
 2. Install **Percia Bridge**, paste your API key under **Configuration**, start it.
 3. Open **Percia Bridge** in the sidebar, tick the cameras to send, press **Save**.
 

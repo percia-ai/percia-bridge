@@ -43,7 +43,7 @@ from .state import State, StateError
 from .supervisor import Timing
 from .telemetry import Telemetry, bucket
 
-CONFIG_TEMPLATE = """# Percia Bridge config. Docs: https://github.com/velvee-ai/percia-bridge
+CONFIG_TEMPLATE = """# Percia Bridge config. Docs: https://github.com/percia-ai/percia-bridge
 server: {server}
 api_key_file: {key_file}      # 0600 file; the env var PERCIA_API_KEY overrides it
 state_dir: {state_dir}        # camera tokens live here (cameras.json, 0600)

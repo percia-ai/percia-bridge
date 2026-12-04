@@ -22,7 +22,7 @@ services:
       - "5000:5000"
 
   percia-bridge:
-    image: ghcr.io/velvee-ai/percia-bridge:latest
+    image: ghcr.io/percia-ai/percia-bridge:latest
     restart: unless-stopped
     depends_on: [frigate]
     volumes:

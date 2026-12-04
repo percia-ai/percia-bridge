@@ -11,10 +11,10 @@ Releases are made by pushing a version tag. Nothing is published by merging to `
 3. Open a pull request and wait for CI to be green. **Do not merge yet.** The branch must be up to date with `main`.
 4. Tag the pull request's head commit: `git tag vX.Y.Z <commit> && git push origin vX.Y.Z`.
 5. `.github/workflows/release.yml` then checks that the tag, `pyproject.toml`, `homeassistant/config.yaml` and `CHANGELOG.md` agree, builds and pushes
-   - `ghcr.io/velvee-ai/percia-bridge:X.Y.Z`, `:X.Y`, `:latest` (linux/amd64 + linux/arm64),
-   - `ghcr.io/velvee-ai/percia-bridge-addon:X.Y.Z`, `:latest` (the Home Assistant add-on),
+   - `ghcr.io/percia-ai/percia-bridge:X.Y.Z`, `:X.Y`, `:latest` (linux/amd64 + linux/arm64),
+   - `ghcr.io/percia-ai/percia-bridge-addon:X.Y.Z`, `:latest` (the Home Assistant add-on),
    and creates the GitHub release.
-6. Verify from a machine that is not logged in to GitHub: `docker pull ghcr.io/velvee-ai/percia-bridge:X.Y.Z && docker run --rm ghcr.io/velvee-ai/percia-bridge:X.Y.Z version`, and pull `percia-bridge-addon:X.Y.Z`. Both packages must be **public** in GitHub (Packages -> package settings).
+6. Verify from a machine that is not logged in to GitHub: `docker pull ghcr.io/percia-ai/percia-bridge:X.Y.Z && docker run --rm ghcr.io/percia-ai/percia-bridge:X.Y.Z version`, and pull `percia-bridge-addon:X.Y.Z`. Both packages must be **public** in GitHub (Packages -> package settings).
 7. Only now merge, keeping the tagged commit in `main`: with CI green and the branch up to date, fast-forward `main` to it (`git push origin <commit>:main`), which closes the pull request as merged. Do not squash or rebase. A merge commit also works, but check that its author address is not a personal one.
 8. If the Home Assistant add-on lives in a separate repository (`percia-ha-addon`), copy `homeassistant/*` there and commit with the same version.
 9. Optional PyPI: `python -m build && twine upload dist/*` (no workflow; needs a PyPI token).

@@ -44,7 +44,7 @@ RUN pip install --no-cache-dir . \
 ARG GIT_SHA=unknown
 LABEL org.opencontainers.image.title="percia-bridge" \
       org.opencontainers.image.description="Sends cameras on your own network (ONVIF, RTSP, Frigate, Home Assistant) to Percia over WHIP" \
-      org.opencontainers.image.source="https://github.com/velvee-ai/percia-bridge" \
+      org.opencontainers.image.source="https://github.com/percia-ai/percia-bridge" \
       org.opencontainers.image.licenses="MIT (percia-bridge); the bundled ffmpeg is GPL-3.0, see https://github.com/BtbN/FFmpeg-Builds" \
       org.opencontainers.image.revision="${GIT_SHA}"
 
