@@ -11,7 +11,7 @@ The image includes a static **ffmpeg** and **ffprobe** from the BtbN FFmpeg-Buil
 - FFmpeg source: https://ffmpeg.org/download.html and https://github.com/FFmpeg/FFmpeg (the exact commit is in the build name, `FFMPEG_NAME`)
 - libx264 source: https://code.videolan.org/videolan/x264
 
-If you received this image and cannot get the source from those places, write to **support@velvee.ai** and we will provide it for at least three years after the image was published.
+If you received this image and cannot get the source from those places, write to **support@percia.ai** and we will provide it for at least three years after the image was published.
 
 ## Other components
 

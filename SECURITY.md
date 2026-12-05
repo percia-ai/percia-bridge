@@ -5,7 +5,7 @@
 Please report it **privately**, and please do not open a public issue:
 
 - GitHub: **Security -> Report a vulnerability** on this repository (private advisory), or
-- email **support@velvee.ai** with a subject starting **[security]**.
+- email **support@percia.ai** with a subject starting **[security]**.
 
 Include the Bridge version, how you run it (Docker, Home Assistant add-on, pip) and the steps to reproduce. **Do not include real API keys, camera tokens or camera passwords.** We aim to acknowledge a report within 3 working days and to tell you what we plan to do within 10. We will credit you in the release notes unless you prefer not.
 

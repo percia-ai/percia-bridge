@@ -7,6 +7,8 @@
 
 # Percia Bridge
 
+Docs: <https://percia.ai/docs/cameras>
+
 Sends cameras on **your own network** to [Percia](https://percia.ai). Percia's servers cannot reach a camera at home or on a site network, so the Bridge runs there and pushes each camera out over WHIP (the same path phone cameras use). It only dials out: no port forwarding, no inbound ports.
 
 Inputs: **ONVIF** cameras (auto-discovery), plain **RTSP** URLs, **Frigate** (via its go2rtc restream), **Home Assistant** (add-on). Video only, never audio. H.264 is passed through untouched; anything else is re-encoded to H.264 at a capped size and bitrate.
